@@ -1,0 +1,446 @@
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #26040d,
+        #720d28,
+        #390713
+    );
+}
+
+
+/* PORTADA */
+
+.portada {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    position: relative;
+    z-index: 2;
+}
+
+.adorno {
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.pequeno-titulo {
+    color: #f5d58b;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.portada h1 {
+    font-size: clamp(55px, 10vw, 95px);
+    color: #f5d58b;
+    margin: 15px 0;
+    text-shadow: 0 0 25px rgba(245, 213, 139, 0.4);
+}
+
+.separador {
+    font-size: 30px;
+    margin: 15px;
+}
+
+.dedicatoria {
+    font-size: 19px;
+    line-height: 1.8;
+    color: #fff0d5;
+    margin: 20px 0 35px;
+}
+
+.boton-entrar {
+    background: linear-gradient(135deg, #d4af37, #f5d58b);
+    color: #390713;
+    border: 2px solid #fff0bd;
+    border-radius: 35px;
+    padding: 16px 30px;
+    font-size: 17px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+}
+
+.boton-entrar:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px rgba(245, 213, 139, 0.6);
+}
+
+.pie-portada {
+    position: absolute;
+    bottom: 20px;
+    color: #e8c9a0;
+    font-size: 13px;
+}
+
+
+/* CALENDARIO */
+
+.contenedor {
+    display: none;
+    max-width: 1000px;
+    margin: auto;
+    padding: 35px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.contenedor h1 {
+    color: #f5d58b;
+    font-size: 36px;
+}
+
+.subtitulo {
+    font-size: 19px;
+}
+
+.instruccion {
+    color: #f5d58b;
+    margin-bottom: 35px;
+}
+
+
+/* PUERTAS */
+
+.calendario {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.puerta {
+    min-height: 120px;
+    background: linear-gradient(145deg, #d4af37, #f5d58b);
+    border: 3px solid #fff0bd;
+    border-radius: 15px;
+    color: #390713;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.puerta:hover {
+    transform: scale(1.08) rotate(-2deg);
+    box-shadow: 0 0 20px rgba(255, 215, 120, 0.8);
+}
+
+.numero {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.regalo {
+    font-size: 27px;
+}
+
+
+/* PIE DE PÁGINA */
+
+footer {
+    margin-top: 45px;
+    color: #f5d58b;
+}
+
+
+/* VENTANA DE SORPRESAS */
+
+.ventana {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 2000;
+}
+
+.contenido-ventana {
+    background: #fff5e6;
+    color: #390713;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    border: 4px solid #d4af37;
+    animation: aparecer 0.5s ease;
+}
+
+.contenido-ventana h2 {
+    color: #850e2d;
+}
+
+#imagen-sorpresa {
+    display: none;
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 15px;
+    margin: 15px 0;
+    border: 2px solid #d4af37;
+}
+
+#mensaje-sorpresa {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.cerrar {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    border: none;
+    background: none;
+    font-size: 30px;
+    color: #850e2d;
+    cursor: pointer;
+}
+
+.corazon {
+    font-size: 30px;
+    margin-top: 15px;
+}
+
+
+/* ANIMACIONES */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.7) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+
+/* NIEVE */
+
+#nieve {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.copo {
+    position: absolute;
+    top: -20px;
+    color: white;
+    animation: caer linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes caer {
+    0% {
+        transform: translateY(-20px) translateX(0);
+    }
+
+    100% {
+        transform: translateY(105vh) translateX(40px);
+    }
+}
+
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    .calendario {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .puerta {
+        min-height: 95px;
+    }
+
+    .contenedor h1 {
+        font-size: 27px;
+    }
+
+    .numero {
+        font-size: 25px;
+    }
+
+}
+/* CARTA ESPECIAL DE NAVIDAD */
+
+.contenido-ventana {
+    box-shadow: 0 0 35px rgba(245, 213, 139, 0.4);
+}
+
+#titulo-sorpresa {
+    font-size: 25px;
+    line-height: 1.4;
+}
+
+#mensaje-sorpresa {
+    color: #5c1830;
+    font-size: 18px;
+    line-height: 1.8;
+}
+```css
+/* CARTA ELEGANTE PARA OLIMPIA */
+
+.contenido-ventana {
+    background: linear-gradient(145deg, #fffaf0, #f5e6ce);
+    color: #5c1830;
+    border: 3px solid #d4af37;
+    border-radius: 18px;
+    padding: 40px 30px;
+    box-shadow: 0 0 35px rgba(245, 213, 139, 0.5);
+    max-width: 500px;
+}
+
+/* TÍTULO */
+
+#titulo-sorpresa {
+    color: #7b1835;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* MENSAJE */
+
+#mensaje-sorpresa {
+    color: #5c1830;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.9;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* CORAZÓN */
+
+.corazon {
+    color: #a51c43;
+    font-size: 32px;
+    margin-top: 20px;
+    animation: latido 1.5s infinite;
+}
+
+/* ANIMACIÓN DEL CORAZÓN */
+
+@keyframes latido {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* DETALLES DORADOS */
+
+.contenido-ventana::before {
+    content: "✦  ❦  ✦";
+    display: block;
+    color: #c29b38;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.contenido-ventana::after {
+    content: "Con cariño ❤️";
+    display: block;
+    color: #a77b32;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+    margin-top: 20px;
+}
+/* ANIMACIÓN DE APERTURA DE LA CARTA */
+
+.ventana.carta-especial .contenido-ventana {
+    transform-origin: top center;
+    animation: desplegarCarta 1s ease-out forwards;
+    perspective: 1000px;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+}
+
+@keyframes desplegarCarta {
+    0% {
+        opacity: 0;
+        transform: perspective(1000px) rotateX(-65deg) scale(0.85);
+    }
+
+    60% {
+        opacity: 1;
+        transform: perspective(1000px) rotateX(8deg) scale(1.02);
+    }
+
+    100% {
+        opacity: 1;
+        transform: perspective(1000px) rotateX(0deg) scale(1);
+    }
+}
+/* PUERTAS BLOQUEADAS */
+
+.puerta.bloqueada {
+    background: linear-gradient(145deg, #6b6b6b, #393939);
+    border: 2px solid #888;
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+.puerta.bloqueada .regalo {
+    filter: grayscale(1);
+    font-size: 25px;
+}
+
+/* PUERTAS DESBLOQUEADAS */
+
+.puerta.desbloqueada {
+    border: 2px solid #d4af37;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+    animation: brilloDorado 2s infinite alternate;
+}
+
+.puerta.desbloqueada .regalo {
+    font-size: 27px;
+}
+
+@keyframes brilloDorado {
+    from {
+        box-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+    }
+
+    to {
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.9);
+    }
+}
