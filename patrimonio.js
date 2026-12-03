@@ -503,34 +503,57 @@ function renderizarPatrimonio() {
     }
 }
 
-// --- Inicialización ---
-document.addEventListener('DOMContentLoaded', () => {
+// --- Inicialización Blindada ---
+function iniciarModuloPatrimonio() {
     cargarPatrimonio();
     renderizarPatrimonio();
 
     // Conectar filtros de categoría
     document.querySelectorAll('.boton-filtro-lujo').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.onclick = () => {
             document.querySelectorAll('.boton-filtro-lujo').forEach(b => b.classList.remove('activo'));
             btn.classList.add('activo');
             patrimonioState.filtroActual = btn.dataset.filtro;
             renderizarPatrimonio();
-        });
+        };
     });
 
-    // Asegurar que el botón del menú lateral cambie a Patrimonio incluso si script.js cacheó los botones antes
+    // Forzar apertura de Patrimonio por encima de script.js
     const btnMenuPatrimonio = document.querySelector('.menu-boton[data-seccion="patrimonio"]');
     if (btnMenuPatrimonio) {
         btnMenuPatrimonio.addEventListener('click', () => {
-            document.querySelectorAll('.menu-boton').forEach(b => b.classList.remove('activo'));
-            btnMenuPatrimonio.classList.add('activo');
-            document.querySelectorAll('.panel-seccion').forEach(sec => sec.hidden = true);
-            const seccion = document.getElementById('seccion-patrimonio');
-            if (seccion) seccion.hidden = false;
-            renderizarPatrimonio();
+            setTimeout(() => {
+                document.querySelectorAll('.menu-boton').forEach(b => b.classList.remove('activo'));
+                btnMenuPatrimonio.classList.add('activo');
+                document.querySelectorAll('.panel-seccion').forEach(sec => sec.hidden = true);
+                const seccion = document.getElementById('seccion-patrimonio');
+                if (seccion) {
+                    seccion.hidden = false;
+                    seccion.style.display = 'block';
+                }
+                renderizarPatrimonio();
+            }, 10);
         });
     }
 
+    // Asegurar que al tocar otros botones del menú, Patrimonio se vuelva a ocultar
+    document.querySelectorAll('.menu-boton:not([data-seccion="patrimonio"])').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const seccion = document.getElementById('seccion-patrimonio');
+            if (seccion) {
+                seccion.hidden = true;
+                seccion.style.display = '';
+            }
+        });
+    });
+
     // Ciclo de apreciación y mantenimiento cada 10 segundos
     setInterval(ejecutarCicloPatrimonio, 10000);
-});
+}
+
+// Ejecutar inmediatamente si el DOM ya cargó, o esperar al evento
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciarModuloPatrimonio);
+} else {
+    iniciarModuloPatrimonio();
+}
