@@ -4,656 +4,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#111827">
 
-    <meta name="description" content="Construí tu imperio económico, administrá empresas, contratá empleados e invertí en el mercado financiero.">
+    <title>Para Olimpia ❤️</title>
 
-    <title>Imperio Económico - Tycoon</title>
-
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- ==================================================
-         MENÚ DE INICIO
-    ================================================== -->
-    <div id="pantalla-inicio" class="pantalla-inicio">
+    <!-- NIEVE -->
+    <div id="nieve"></div>
 
-        <div class="inicio-tarjeta">
-            <span class="inicio-etiqueta">SIMULADOR EMPRESARIAL</span>
-            <h1 class="inicio-titulo">🏢 IMPERIO ECONÓMICO</h1>
-            <p class="inicio-subtitulo">
-                Construí empresas desde cero, contratá personal,
-                invertí en la bolsa y dominá el mercado global.
-            </p>
+    <!-- PORTADA DE BIENVENIDA -->
+    <section id="portada" class="portada">
 
-            <div id="resumen-partida-guardada" class="inicio-guardado" hidden>
-                <span>💾 Partida guardada detectada</span>
-                <strong id="info-partida-guardada">Nivel 1 • $100</strong>
-            </div>
+        <div class="adorno">✨ 🎄 ✨</div>
 
-            <div class="inicio-botones">
-                <button id="btn-continuar" class="btn-inicio-principal" type="button" hidden>
-                    ▶️ CONTINUAR PARTIDA
-                </button>
+        <p class="pequeno-titulo">UNA SORPRESA ESPECIAL PARA</p>
 
-                <button id="btn-nueva-partida" class="btn-inicio-secundario" type="button">
-                    🆕 NUEVA PARTIDA
-                </button>
+        <h1>Olimpia</h1>
 
-                <button id="btn-como-jugar" class="btn-inicio-terciario" type="button">
-                    📖 CÓMO JUGAR
-                </button>
-            </div>
-        </div>
+        <div class="separador">❤️</div>
 
-        <!-- Modal Cómo Jugar -->
-        <div id="modal-instrucciones" class="modal-inicio" hidden>
-            <div class="modal-inicio-contenido">
-                <h2>📖 Guía rápida del empresario</h2>
-                <ul>
-                    <li><strong>💵 Trabajo manual:</strong> Hacé clic en "Trabajar" para conseguir tu primer capital.</li>
-                    <li><strong>🏢 Empresas:</strong> Comprá negocios para generar ingresos automáticos cada segundo.</li>
-                    <li><strong>👷 Personal:</strong> Contratá empleados y gerentes en cada empresa para multiplicar sus ganancias.</li>
-                    <li><strong>🏦 Bolsa de valores:</strong> Comprá activos cuando bajen y vendelos cuando suban para ganar extra.</li>
-                    <li><strong>🏎️ Patrimonio y Subastas:</strong> Adquirí autos y mansiones, restauralos y subastalos al mejor postor.</li>
-                    <li><strong>🔄 Renacimiento:</strong> Reiniciá tu imperio al juntar el capital requerido para ganar +25% permanente.</li>
-                </ul>
-                <button id="btn-cerrar-instrucciones" class="btn-inicio-principal" type="button">
-                    ENTENDIDO
-                </button>
-            </div>
+        <p class="dedicatoria">
+            Preparé algo especial para vos.
+            <br>
+            24 días, 24 sorpresas y muchos recuerdos.
+        </p>
+
+        <button id="entrar" class="boton-entrar">
+            Abrir mi calendario 🎁
+        </button>
+
+        <p class="pie-portada">
+            Hecho especialmente para vos ❤️
+        </p>
+
+    </section>
+
+
+    <!-- CALENDARIO -->
+    <main id="calendario-seccion" class="contenedor">
+
+        <div class="decoracion">✨ 🎄 ✨</div>
+
+        <h1>Nuestro Calendario de Adviento</h1>
+
+        <p class="subtitulo">
+            24 días, 24 sorpresas y una historia juntos.
+        </p>
+
+        <p class="instruccion">
+            Cada día tiene una sorpresa preparada especialmente para vos ❤️
+        </p>
+
+        <div id="calendario" class="calendario"></div>
+
+        <footer>
+            Hecho con mucho amor ❤️
+        </footer>
+
+    </main>
+
+
+    <!-- VENTANA DE SORPRESAS -->
+    <div id="ventana" class="ventana">
+
+        <div class="contenido-ventana">
+
+            <button id="cerrar" class="cerrar">×</button>
+
+            <h2 id="titulo-sorpresa"></h2>
+
+            <img id="imagen-sorpresa" src="" alt="Nuestro recuerdo">
+
+            <p id="mensaje-sorpresa"></p>
+
+            <div class="corazon">❤️</div>
+
         </div>
 
     </div>
 
 
-    <!-- ==================================================
-         BARRA SUPERIOR
-    ================================================== -->
-    <header class="barra-superior">
+    <script src="script.js"></script>
 
-        <div class="logo">
-            🏢 IMPERIO ECONÓMICO
-        </div>
-
-        <div class="recursos">
-
-            <div class="recurso">
-                <span>💰 DINERO</span>
-                <strong id="dinero">$100</strong>
-            </div>
-
-            <div class="recurso">
-                <span>📈 INGRESOS</span>
-                <strong id="ingresos">$0/s</strong>
-            </div>
-
-            <div class="recurso">
-                <span>✨ PRESTIGIO</span>
-                <strong id="prestigio">0</strong>
-            </div>
-
-            <div class="recurso">
-                <span>⭐ NIVEL</span>
-                <strong id="nivel">1</strong>
-            </div>
-
-            <div class="recurso">
-                <span>📚 EXPERIENCIA</span>
-                <strong id="experiencia">0 / 100</strong>
-            </div>
-
-            <button id="btn-volver-inicio" class="boton-volver-inicio" type="button">
-                🏠 Menú
-            </button>
-
-        </div>
-
-    </header>
-
-
-    <div class="contenedor">
-
-        <aside class="menu">
-
-            <h3>GESTIÓN EMPRESARIAL</h3>
-
-            <button class="menu-boton activo" data-seccion="empresas" type="button">
-                🏢 Empresas
-            </button>
-
-            <button class="menu-boton" data-seccion="personal" type="button">
-                👷 Personal
-            </button>
-
-            <button class="menu-boton" data-seccion="mejoras" type="button">
-                ⬆️ Mejoras
-            </button>
-
-            <button class="menu-boton" data-seccion="finanzas" type="button">
-                📊 Finanzas
-            </button>
-
-            <button class="menu-boton" data-seccion="inversiones" type="button">
-                🏦 Inversiones
-            </button>
-
-            <button class="menu-boton" data-seccion="patrimonio" type="button">
-                🏎️ Patrimonio
-            </button>
-
-            <button class="menu-boton" data-seccion="progresion" type="button">
-                🏆 Progresión
-            </button>
-
-            <button class="menu-boton" data-seccion="renacimiento" type="button">
-                🔄 Renacimiento
-            </button>
-
-
-            <div class="trabajo">
-
-                <h3>TRABAJO MANUAL</h3>
-
-                <p>
-                    Conseguí capital para comenzar
-                    a construir tu imperio.
-                </p>
-
-                <button id="trabajar" type="button">
-                    💵 TRABAJAR +$1
-                </button>
-
-            </div>
-
-        </aside>
-
-
-        <main class="contenido">
-
-
-            <!-- EMPRESAS -->
-
-            <section id="seccion-empresas" class="panel-seccion">
-
-                <div class="titulo">
-
-                    <div>
-                        <h1>🏢 Mis empresas</h1>
-
-                        <p>
-                            Comprá negocios y expandí tu imperio económico.
-                        </p>
-                    </div>
-
-                    <span class="estado">
-                        🟢 Economía activa
-                    </span>
-
-                </div>
-
-
-                <div class="seccion-negocios">
-
-                    <h2>Negocios disponibles</h2>
-
-                    <p>
-                        Invertí tu capital para generar ingresos automáticos.
-                    </p>
-
-                    <div class="selector-compras">
-
-                        <span>UNIDADES POR COMPRA:</span>
-
-                        <button class="boton-cantidad activo" data-cantidad="1" type="button">
-                            x1
-                        </button>
-
-                        <button class="boton-cantidad" data-cantidad="10" type="button">
-                            x10
-                        </button>
-
-                        <button class="boton-cantidad" data-cantidad="100" type="button">
-                            x100
-                        </button>
-
-                        <button class="boton-cantidad" data-cantidad="max" type="button">
-                            MÁXIMO
-                        </button>
-
-                    </div>
-
-                    <div id="lista-negocios" class="lista-negocios"></div>
-
-                </div>
-
-            </section>
-
-
-            <!-- PERSONAL -->
-
-            <section id="seccion-personal" class="panel-seccion" hidden>
-
-                <div class="titulo">
-
-                    <div>
-                        <h1>👷 Gestión de personal</h1>
-
-                        <p>
-                            Contratá trabajadores y profesionales
-                            para mejorar la producción de tus empresas.
-                        </p>
-                    </div>
-
-                </div>
-
-                <section class="seccion-personal">
-
-                    <h2>Mis trabajadores y gerentes</h2>
-
-                    <p>
-                        Administrá el personal de cada una de tus empresas.
-                    </p>
-
-                    <div id="lista-personal" class="lista-negocios"></div>
-
-                </section>
-
-            </section>
-
-
-            <!-- MEJORAS -->
-
-            <section id="seccion-mejoras" class="panel-seccion" hidden>
-
-                <div class="titulo">
-
-                    <div>
-                        <h1>⬆️ Mejoras empresariales</h1>
-
-                        <p>
-                            Invertí en tecnología, producción y administración.
-                        </p>
-                    </div>
-
-                </div>
-
-                <section class="seccion-mejoras">
-
-                    <h2>Mejoras generales</h2>
-
-                    <p>
-                        Aumentá la productividad de todo tu imperio.
-                    </p>
-
-                    <div id="lista-mejoras" class="lista-negocios"></div>
-
-                </section>
-
-            </section>
-
-
-            <!-- FINANZAS -->
-
-            <section id="seccion-finanzas" class="panel-seccion" hidden>
-
-                <div class="titulo">
-
-                    <div>
-                        <h1>📊 Finanzas</h1>
-
-                        <p>
-                            Controlá la situación económica de tu imperio.
-                        </p>
-                    </div>
-
-                </div>
-
-                <section class="panel-financiero">
-
-                    <div class="estadisticas-financieras">
-
-                        <div class="tarjeta-financiera">
-                            <span>💰 Capital disponible</span>
-                            <strong id="capital-panel">$100</strong>
-                        </div>
-
-                        <div class="tarjeta-financiera">
-                            <span>📈 Ingresos brutos</span>
-                            <strong id="ingresos-brutos">$0/s</strong>
-                        </div>
-
-                        <div class="tarjeta-financiera">
-                            <span>📉 Gastos operativos</span>
-                            <strong id="gastos-operativos">$0/s</strong>
-                        </div>
-
-                        <div class="tarjeta-financiera">
-                            <span>💵 Ganancia neta</span>
-                            <strong id="ganancia-neta">$0/s</strong>
-                        </div>
-
-                        <div class="tarjeta-financiera">
-                            <span>🏢 Negocios activos</span>
-                            <strong id="negocios-activos">0</strong>
-                        </div>
-
-                        <div class="tarjeta-financiera">
-                            <span>👥 Personal contratado</span>
-                            <strong id="personal-total">0</strong>
-                        </div>
-
-                    </div>
-
-                </section>
-
-            </section>
-
-
-            <!-- INVERSIONES -->
-
-            <section id="seccion-inversiones" class="panel-seccion" hidden>
-
-                <div class="titulo">
-
-                    <div>
-                        <h1>📈 Bolsa de valores</h1>
-
-                        <p>
-                            Analizá el mercado, comprá activos
-                            y administrá tu cartera.
-                        </p>
-                    </div>
-
-                    <span class="estado">
-                        🟢 Mercado abierto
-                    </span>
-
-                </div>
-
-
-                <div class="estadisticas-financieras mercado-resumen">
-
-                    <div class="tarjeta-financiera">
-                        <span>💰 Dinero disponible</span>
-                        <strong id="mercado-dinero">$0</strong>
-                    </div>
-
-                    <div class="tarjeta-financiera">
-                        <span>🏦 Capital invertido</span>
-                        <strong id="mercado-capital">$0</strong>
-                    </div>
-
-                    <div class="tarjeta-financiera">
-                        <span>📈 Ganancias acumuladas</span>
-                        <strong id="mercado-ganancias">$0</strong>
-                    </div>
-
-                    <div class="tarjeta-financiera">
-                        <span>💵 Rendimiento estimado</span>
-                        <strong id="mercado-rendimiento">$0/s</strong>
-                    </div>
-
-                </div>
-
-
-                <div class="mercado-contenedor">
-
-                    <div class="mercado-encabezado">
-
-                        <div>
-                            <h2>📊 Mercado financiero</h2>
-
-                            <p>
-                                Cotizaciones y oportunidades de inversión.
-                            </p>
-                        </div>
-
-                    </div>
-
-                    <div class="tabla-contenedor">
-
-                        <table class="tabla-mercado">
-
-                            <thead>
-                                <tr>
-                                    <th>Activo</th>
-                                    <th>Precio</th>
-                                    <th>Variación</th>
-                                    <th>Unidades</th>
-                                    <th>Acción</th>
-                                </tr>
-                            </thead>
-
-                            <tbody id="tabla-cotizaciones"></tbody>
-
-                        </table>
-
-                    </div>
-
-                </div>
-
-
-                <div class="mercado-contenedor">
-
-                    <h2>📉 Evolución del mercado</h2>
-
-                    <p>
-                        Seleccioná un activo para consultar su evolución.
-                    </p>
-
-                    <select id="selector-grafico" class="selector-mercado">
-
-                        <option value="0">🏦 Plazo fijo</option>
-                        <option value="1">📈 Acciones</option>
-                        <option value="2">🏢 Bienes raíces</option>
-                        <option value="3">🪙 Fondo de inversión</option>
-                        <option value="4">🌎 Fondo internacional</option>
-
-                    </select>
-
-                    <div class="grafico-contenedor">
-                        <canvas id="grafico-mercado"></canvas>
-                    </div>
-
-                </div>
-
-
-                <div class="mercado-contenedor">
-
-                    <h2>💼 Mi cartera</h2>
-
-                    <p>
-                        Administrá los activos que tenés adquiridos.
-                    </p>
-
-                    <div id="cartera-inversiones"></div>
-
-                </div>
-
-            </section>
-
-
-            <!-- PATRIMONIO Y SUBASTAS -->
-
-            <section id="seccion-patrimonio" class="panel-seccion" hidden>
-
-                <div class="titulo">
-
-                    <div>
-                        <h1>🏎️ Patrimonio y Subastas</h1>
-
-                        <p>
-                            Comprá autos exclusivos, propiedades y mansiones. Retenelos para que se revaloricen, restauralos y subastalos al mejor postor.
-                        </p>
-                    </div>
-
-                    <span class="estado" id="estado-mercado-lujo">
-                        🟢 Subastas abiertas
-                    </span>
-
-                </div>
-
-                <!-- Indicadores de patrimonio -->
-                <div class="estadisticas-financieras">
-
-                    <div class="tarjeta-financiera">
-                        <span>🏛️ Valor del patrimonio</span>
-                        <strong id="valor-patrimonio-total">$0</strong>
-                    </div>
-
-                    <div class="tarjeta-financiera">
-                        <span>✨ Prestigio acumulado</span>
-                        <strong id="prestigio-panel">0 pts</strong>
-                    </div>
-
-                    <div class="tarjeta-financiera">
-                        <span>🔧 Mantenimiento</span>
-                        <strong id="mantenimiento-patrimonio">$0/10s</strong>
-                    </div>
-
-                    <div class="tarjeta-financiera">
-                        <span>📈 Tendencia Autos / Casas</span>
-                        <strong id="tendencia-lujo-resumen">1.0x / 1.0x</strong>
-                    </div>
-
-                </div>
-
-                <!-- Sala de Subastas en Vivo -->
-                <div id="panel-subasta-activa" class="tarjeta-financiera subasta-en-vivo" hidden>
-                    <div class="subasta-header">
-                        <h2>🔨 SUBASTA EN VIVO: <span id="subasta-nombre">-</span></h2>
-                        <span class="subasta-reloj">⏱️ <strong id="subasta-tiempo">15s</strong></span>
-                    </div>
-
-                    <div class="subasta-datos">
-                        <div>
-                            <span>Oferta más alta:</span>
-                            <strong id="subasta-oferta" class="subasta-precio">$0</strong>
-                        </div>
-                        <div>
-                            <span>Postor líder:</span>
-                            <strong id="subasta-postor">Esperando ofertas...</strong>
-                        </div>
-                        <div>
-                            <span>Precio de reserva:</span>
-                            <strong id="subasta-reserva">$0</strong>
-                        </div>
-                    </div>
-
-                    <div class="subasta-acciones">
-                        <button id="btn-impulsar-subasta" type="button" onclick="impulsarSubastaPrestigio()">
-                            ✨ Usar 10 Prestigio (+25% interés de magnates)
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Filtro de categoría -->
-                <div class="selector-compras" style="margin: 20px 0;">
-                    <span>FILTRAR MERCADO:</span>
-                    <button class="boton-filtro-lujo activo" data-filtro="todos" type="button">Todos</button>
-                    <button class="boton-filtro-lujo" data-filtro="auto" type="button">🏎️ Autos</button>
-                    <button class="boton-filtro-lujo" data-filtro="propiedad" type="button">🏰 Propiedades</button>
-                    <button class="boton-filtro-lujo" data-filtro="especial" type="button">🛩️ Yates y Jets</button>
-                </div>
-
-                <!-- Catálogo de Compra -->
-                <div class="seccion-negocios">
-                    <h2>🛒 Concesionaria e Inmobiliaria de Lujo</h2>
-                    <p>Los bienes raros aumentan su valor cada 10 segundos. Al comprarlos pierden un 15% inicial por salida de agencia.</p>
-                    <div id="lista-catalogo-lujo" class="lista-negocios"></div>
-                </div>
-
-                <!-- Inventario del Jugador -->
-                <div class="seccion-negocios" style="margin-top: 30px;">
-                    <h2>🔑 Mi Colección (Garaje y Propiedades)</h2>
-                    <p>Restaurá tus bienes para multiplicar su tasación o envialos a subasta cuando el mercado esté en alza.</p>
-                    <div id="lista-inventario-lujo" class="lista-negocios"></div>
-                </div>
-
-            </section>
-
-
-            <!-- PROGRESIÓN -->
-
-            <section id="seccion-progresion" class="panel-seccion" hidden>
-
-                <div class="titulo">
-
-                    <div>
-                        <h1>🏆 Progresión empresarial</h1>
-
-                        <p>
-                            Superá desafíos, desbloqueá nuevas etapas
-                            y construí tu imperio económico.
-                        </p>
-                    </div>
-
-                </div>
-
-                <div id="contenido-progresion"></div>
-
-            </section>
-
-
-           <!-- RENACIMIENTO -->
-
-            <section id="seccion-renacimiento" class="panel-seccion" hidden>
-
-                <div class="titulo">
-
-                    <div>
-                        <h1>🔄 Renacimiento</h1>
-
-                        <p>
-                            Reiniciá tu imperio y obtené ventajas permanentes.
-                        </p>
-                    </div>
-
-                </div>
-
-                <div class="tarjeta-financiera">
-
-                    <h2>Tu progreso de renacimiento</h2>
-
-                    <p>Renacimientos realizados:</p>
-                    <h2 id="cantidad-renacimientos">0</h2>
-
-                    <p>Bonificación permanente de ingresos:</p>
-                    <h2 id="bonificacion-renacimiento">+0%</h2>
-
-                    <hr style="border:none; border-top:1px solid #374151; margin:18px 0;">
-
-                    <h3>📋 Requisitos para el próximo renacimiento:</h3>
-
-                    <ul id="lista-requisitos-renacimiento" style="list-style:none; margin:15px 0; line-height:2;">
-                        <li id="req-renacimiento-dinero">💰 Dinero: $500.000</li>
-                        <li id="req-renacimiento-nivel">⭐ Nivel necesario: 8</li>
-                        <li id="req-renacimiento-empresa">🏢 Empresa requerida: 🏭 Fábrica</li>
-                    </ul>
-
-                    <p id="estado-renacimiento">
-                        Todavía no cumplís todos los requisitos para renacer.
-                    </p>
-
-                    <button id="boton-renacimiento" type="button" disabled>
-                        🔄 RENACER
-                    </button>
-
-                </div>
-
-            </section>
-
-        </main>
-
-    </div>
-
-    <!-- Contenedor de notificaciones flotantes -->
-    <div id="notificaciones-toast" class="toast-contenedor"></div>
-
-    <script src="script.js?v=22"></script>
-    <script src="patrimonio.js?v=2"></script>
 </body>
 </html>

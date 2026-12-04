@@ -1,1623 +1,446 @@
-/* ==================================================
-   ESTILOS GENERALES
-================================================== */
+/* CONFIGURACIÓN GENERAL */
 
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    background: #111827;
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
     color: white;
-    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #26040d,
+        #720d28,
+        #390713
+    );
 }
 
 
-/* ==================================================
-   BARRA SUPERIOR
-================================================== */
+/* PORTADA */
 
-.barra-superior {
-    min-height: 85px;
-    background: #1f2937;
-    border-bottom: 1px solid #374151;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 35px;
-}
-
-.logo {
-    font-size: 21px;
-    font-weight: bold;
-    color: #f5c76b;
-}
-
-.recursos {
-    display: flex;
-    gap: 35px;
-}
-
-.recurso {
+.portada {
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    position: relative;
+    z-index: 2;
 }
 
-.recurso span {
-    font-size: 11px;
-    color: #9ca3af;
+.adorno {
+    font-size: 35px;
+    margin-bottom: 25px;
 }
 
-.recurso strong {
+.pequeno-titulo {
+    color: #f5d58b;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.portada h1 {
+    font-size: clamp(55px, 10vw, 95px);
+    color: #f5d58b;
+    margin: 15px 0;
+    text-shadow: 0 0 25px rgba(245, 213, 139, 0.4);
+}
+
+.separador {
+    font-size: 30px;
+    margin: 15px;
+}
+
+.dedicatoria {
     font-size: 19px;
-    color: #f5c76b;
+    line-height: 1.8;
+    color: #fff0d5;
+    margin: 20px 0 35px;
+}
+
+.boton-entrar {
+    background: linear-gradient(135deg, #d4af37, #f5d58b);
+    color: #390713;
+    border: 2px solid #fff0bd;
+    border-radius: 35px;
+    padding: 16px 30px;
+    font-size: 17px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+}
+
+.boton-entrar:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px rgba(245, 213, 139, 0.6);
+}
+
+.pie-portada {
+    position: absolute;
+    bottom: 20px;
+    color: #e8c9a0;
+    font-size: 13px;
 }
 
 
-/* ==================================================
-   ESTRUCTURA PRINCIPAL
-================================================== */
+/* CALENDARIO */
 
 .contenedor {
-    display: flex;
-    min-height: calc(100vh - 85px);
-}
-
-.menu {
-    width: 260px;
-    background: #1f2937;
-    padding: 25px 18px;
-    border-right: 1px solid #374151;
-    flex-shrink: 0;
-}
-
-.menu h3 {
-    font-size: 12px;
-    color: #9ca3af;
-    margin-bottom: 20px;
-}
-
-.menu-boton {
-    display: block;
-    width: 100%;
-    text-align: left;
-    background: transparent;
-    color: #d1d5db;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 8px;
-    border: none;
-    cursor: pointer;
-    font-size: 14px;
-    transition: 0.2s;
-}
-
-.menu-boton:hover {
-    background: #374151;
-}
-
-.menu-boton.activo {
-    background: #374151;
-    color: #f5c76b;
-}
-
-.menu-boton:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-
-/* ==================================================
-   TRABAJO MANUAL
-================================================== */
-
-.trabajo {
-    margin-top: 45px;
-    padding: 15px;
-    background: #111827;
-    border-radius: 10px;
-}
-
-.trabajo h3 {
-    color: #f5c76b;
-}
-
-.trabajo p {
-    font-size: 13px;
-    color: #9ca3af;
-    line-height: 1.5;
-    margin-bottom: 15px;
-}
-
-#trabajar {
-    width: 100%;
-    padding: 13px;
-    background: #d6a84f;
-    color: #111827;
-    border: none;
-    border-radius: 7px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-#trabajar:hover {
-    background: #f5c76b;
-}
-
-
-/* ==================================================
-   CONTENIDO
-================================================== */
-
-.contenido {
-    flex: 1;
-    padding: 35px;
-    min-width: 0;
-}
-
-.titulo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-    gap: 15px;
-}
-
-.titulo h1 {
-    font-size: 28px;
-}
-
-.titulo p {
-    color: #9ca3af;
-    margin-top: 8px;
-}
-
-.estado {
-    color: #4ade80;
-    font-size: 13px;
-}
-
-
-/* ==================================================
-   NEGOCIOS, PERSONAL Y MEJORAS
-================================================== */
-
-.lista-negocios {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-}
-
-.lista-negocios > div {
-    background: #1f2937;
-    border: 1px solid #374151;
-    border-radius: 12px;
-    padding: 22px;
-    transition: 0.2s;
-}
-
-.lista-negocios > div:hover {
-    border-color: #d6a84f;
-    transform: translateY(-3px);
-}
-
-.lista-negocios h3 {
-    color: #f5c76b;
-    margin-bottom: 12px;
-}
-
-.lista-negocios p {
-    color: #9ca3af;
-    font-size: 13px;
-    margin: 9px 0;
-}
-
-.lista-negocios button {
-    width: 100%;
-    margin-top: 15px;
-    padding: 12px;
-    background: #d6a84f;
-    border: none;
-    border-radius: 7px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.lista-negocios button:hover {
-    background: #f5c76b;
-}
-
-.lista-negocios button:disabled {
-    background: #4b5563;
-    color: #9ca3af;
-    cursor: not-allowed;
-    opacity: 0.7;
-}
-
-.seccion-negocios,
-.seccion-mejoras {
-    margin-bottom: 45px;
-}
-
-.seccion-negocios h2,
-.seccion-mejoras h2 {
-    color: #f5c76b;
-    font-size: 22px;
-    margin-bottom: 10px;
-}
-
-.seccion-negocios > p,
-.seccion-mejoras > p {
-    color: #9ca3af;
-    margin-bottom: 22px;
-}
-
-
-/* ==================================================
-   PANEL FINANCIERO
-================================================== */
-
-.panel-financiero {
-    margin-top: 20px;
-}
-
-.estadisticas-financieras {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 18px;
-}
-
-.tarjeta-financiera {
-    background: #1f2937;
-    border: 1px solid #374151;
-    border-radius: 12px;
-    padding: 22px;
-}
-
-.tarjeta-financiera span {
-    display: block;
-    color: #9ca3af;
-    font-size: 13px;
-    margin-bottom: 12px;
-}
-
-.tarjeta-financiera strong {
-    color: #f5c76b;
-    font-size: 23px;
-}
-
-
-/* ==================================================
-   BOLSA DE VALORES
-================================================== */
-
-#seccion-inversiones {
-    animation: aparecer 0.3s ease;
-}
-
-#seccion-inversiones .titulo {
-    margin-bottom: 28px;
-}
-
-#seccion-inversiones .estado {
-    background: #123b2b;
-    padding: 9px 14px;
-    border-radius: 20px;
-    border: 1px solid #166534;
-}
-
-
-/* RESUMEN DE CARTERA */
-
-.mercado-resumen {
-    margin-bottom: 28px;
-}
-
-.mercado-resumen .tarjeta-financiera {
-    min-height: 115px;
-    transition: 0.2s;
-}
-
-.mercado-resumen .tarjeta-financiera:hover {
-    border-color: #d6a84f;
-    transform: translateY(-3px);
-}
-
-
-/* CONTENEDORES DEL MERCADO */
-
-.mercado-contenedor {
-    background: #1f2937;
-    border: 1px solid #374151;
-    border-radius: 13px;
-    padding: 25px;
-    margin-bottom: 25px;
-    overflow: hidden;
-}
-
-.mercado-contenedor h2 {
-    color: #f5c76b;
-    font-size: 21px;
-    margin-bottom: 10px;
-}
-
-.mercado-contenedor > p {
-    color: #9ca3af;
-    font-size: 13px;
-    margin-bottom: 22px;
-}
-
-
-/* ENCABEZADO DEL MERCADO */
-
-.mercado-encabezado {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-
-/* ==================================================
-   TABLA DE COTIZACIONES
-================================================== */
-
-.tabla-contenedor {
-    width: 100%;
-    overflow-x: auto;
-}
-
-.tabla-mercado {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 650px;
-}
-
-.tabla-mercado thead {
-    background: #111827;
-}
-
-.tabla-mercado th {
-    text-align: left;
-    padding: 17px 14px;
-    font-size: 12px;
-    color: #9ca3af;
-    font-weight: normal;
-    border-bottom: 1px solid #374151;
-}
-
-.tabla-mercado td {
-    padding: 18px 14px;
-    border-bottom: 1px solid #374151;
-    font-size: 14px;
-    color: #d1d5db;
-}
-
-.tabla-mercado tbody tr {
-    transition: 0.2s;
-}
-
-.tabla-mercado tbody tr:hover {
-    background: #263449;
-}
-
-.tabla-mercado tbody tr:last-child td {
-    border-bottom: none;
-}
-
-.tabla-mercado td:first-child {
-    color: #f5c76b;
-    font-weight: bold;
-}
-
-.tabla-mercado button {
-    background: #d6a84f;
-    color: #111827;
-    border: none;
-    border-radius: 6px;
-    padding: 9px 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.tabla-mercado button:hover {
-    background: #f5c76b;
-    transform: translateY(-2px);
-}
-
-.tabla-mercado button:disabled {
-    background: #4b5563;
-    color: #9ca3af;
-    cursor: not-allowed;
-    transform: none;
-}
-
-
-/* INDICADORES DE MERCADO */
-
-.variacion-positiva {
-    color: #4ade80 !important;
-    font-weight: bold;
-}
-
-.variacion-negativa {
-    color: #f87171 !important;
-    font-weight: bold;
-}
-
-.variacion-neutra {
-    color: #9ca3af !important;
-}
-
-
-/* ==================================================
-   GRÁFICO
-================================================== */
-
-.selector-mercado {
-    background: #111827;
-    color: #f5c76b;
-    border: 1px solid #374151;
-    border-radius: 7px;
-    padding: 12px 15px;
-    margin-bottom: 20px;
-    width: 260px;
-    max-width: 100%;
-    outline: none;
-    cursor: pointer;
-}
-
-.selector-mercado:focus {
-    border-color: #d6a84f;
-}
-
-.grafico-contenedor {
-    position: relative;
-    width: 100%;
-    height: 300px;
-    background: #111827;
-    border: 1px solid #374151;
-    border-radius: 10px;
-    padding: 15px;
-    overflow: hidden;
-}
-
-#grafico-mercado {
-    width: 100%;
-    height: 100%;
-}
-
-
-/* ==================================================
-   CARTERA DE INVERSIONES
-================================================== */
-
-#cartera-inversiones {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 18px;
-}
-
-.tarjeta-cartera {
-    background: #111827;
-    border: 1px solid #374151;
-    border-radius: 10px;
-    padding: 20px;
-    transition: 0.2s;
-}
-
-.tarjeta-cartera:hover {
-    border-color: #d6a84f;
-    transform: translateY(-3px);
-}
-
-.tarjeta-cartera h3 {
-    color: #f5c76b;
-    margin-bottom: 15px;
-}
-
-.tarjeta-cartera p {
-    color: #9ca3af;
-    font-size: 13px;
-    margin: 10px 0;
-}
-
-.tarjeta-cartera strong {
-    color: white;
-}
-
-.tarjeta-cartera button {
-    width: 100%;
-    padding: 11px;
-    margin-top: 12px;
-    background: #b45353;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.tarjeta-cartera button:hover {
-    background: #dc6262;
-}
-
-.cartera-vacia {
-    grid-column: 1 / -1;
-    background: #111827;
-    padding: 25px;
-    border-radius: 10px;
+    display: none;
+    max-width: 1000px;
+    margin: auto;
+    padding: 35px 20px;
     text-align: center;
-    color: #9ca3af;
-    border: 1px dashed #4b5563;
+    position: relative;
+    z-index: 2;
+}
+
+.contenedor h1 {
+    color: #f5d58b;
+    font-size: 36px;
+}
+
+.subtitulo {
+    font-size: 19px;
+}
+
+.instruccion {
+    color: #f5d58b;
+    margin-bottom: 35px;
 }
 
 
-/* ==================================================
-   ANIMACIONES
-================================================== */
+/* PUERTAS */
+
+.calendario {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.puerta {
+    min-height: 120px;
+    background: linear-gradient(145deg, #d4af37, #f5d58b);
+    border: 3px solid #fff0bd;
+    border-radius: 15px;
+    color: #390713;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.puerta:hover {
+    transform: scale(1.08) rotate(-2deg);
+    box-shadow: 0 0 20px rgba(255, 215, 120, 0.8);
+}
+
+.numero {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.regalo {
+    font-size: 27px;
+}
+
+
+/* PIE DE PÁGINA */
+
+footer {
+    margin-top: 45px;
+    color: #f5d58b;
+}
+
+
+/* VENTANA DE SORPRESAS */
+
+.ventana {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 2000;
+}
+
+.contenido-ventana {
+    background: #fff5e6;
+    color: #390713;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    border: 4px solid #d4af37;
+    animation: aparecer 0.5s ease;
+}
+
+.contenido-ventana h2 {
+    color: #850e2d;
+}
+
+#imagen-sorpresa {
+    display: none;
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 15px;
+    margin: 15px 0;
+    border: 2px solid #d4af37;
+}
+
+#mensaje-sorpresa {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.cerrar {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    border: none;
+    background: none;
+    font-size: 30px;
+    color: #850e2d;
+    cursor: pointer;
+}
+
+.corazon {
+    font-size: 30px;
+    margin-top: 15px;
+}
+
+
+/* ANIMACIONES */
 
 @keyframes aparecer {
     from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: scale(0.7) translateY(20px);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: scale(1) translateY(0);
     }
 }
 
 
-/* ==================================================
-   RESPONSIVE
-================================================== */
+/* NIEVE */
 
-@media (max-width: 1000px) {
-
-    .estadisticas-financieras {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .contenido {
-        padding: 25px;
-    }
-
-}
-
-@media (max-width: 750px) {
-
-    .contenedor {
-        flex-direction: column;
-    }
-
-    .menu {
-        width: 100%;
-        border-right: none;
-    }
-
-    .contenido {
-        padding: 20px;
-    }
-
-    .barra-superior {
-        height: auto;
-        padding: 20px;
-        flex-wrap: wrap;
-        gap: 20px;
-    }
-
-    .recursos {
-        gap: 20px;
-        flex-wrap: wrap;
-    }
-
-    .titulo {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .estadisticas-financieras {
-        grid-template-columns: 1fr;
-    }
-
-    .mercado-contenedor {
-        padding: 17px;
-    }
-
-    .grafico-contenedor {
-        height: 240px;
-    }
-
-}
-/* ==================================================
-   VISIBILIDAD DE SECCIONES
-================================================== */
-
-.panel-seccion[hidden] {
-    display: none !important;
-}
-
-.panel-seccion {
-    animation: aparecer 0.3s ease;
-}
-
-
-/* ==================================================
-   LISTAS DE PERSONAL Y MEJORAS
-================================================== */
-
-#lista-personal,
-#lista-mejoras {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 20px;
-}
-
-#lista-personal > div,
-#lista-mejoras > div {
-    background: #1f2937;
-    border: 1px solid #374151;
-    border-radius: 12px;
-    padding: 22px;
-    transition: 0.2s;
-    min-width: 0;
-}
-
-#lista-personal > div:hover,
-#lista-mejoras > div:hover {
-    border-color: #d6a84f;
-    transform: translateY(-3px);
-}
-
-#lista-personal h3,
-#lista-mejoras h3 {
-    color: #f5c76b;
-    margin-bottom: 15px;
-    font-size: 19px;
-}
-
-#lista-personal h4,
-#lista-mejoras h4 {
-    color: #e5e7eb;
-    margin: 12px 0;
-}
-
-#lista-personal p,
-#lista-mejoras p {
-    color: #9ca3af;
-    font-size: 13px;
-    line-height: 1.6;
-    margin: 7px 0;
-}
-
-#lista-personal hr,
-#lista-mejoras hr {
-    border: none;
-    border-top: 1px solid #374151;
-    margin: 18px 0;
-}
-
-
-/* ==================================================
-   EMPLEADOS
-================================================== */
-
-.empleados {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
-    margin-top: 15px;
-}
-
-.empleado {
-    background: #111827;
-    border: 1px solid #374151;
-    border-radius: 9px;
-    padding: 15px;
-    transition: 0.2s;
-}
-
-.empleado:hover {
-    border-color: #d6a84f;
-}
-
-.empleado h4 {
-    color: #f5c76b !important;
-    font-size: 14px;
-    margin-bottom: 12px;
-}
-
-.empleado p {
-    font-size: 12px !important;
-}
-
-.empleado button {
-    width: 100%;
-    padding: 10px;
-    margin-top: 12px;
-    border: none;
-    border-radius: 6px;
-    background: #d6a84f;
-    color: #111827;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.empleado button:hover {
-    background: #f5c76b;
-    transform: translateY(-2px);
-}
-
-.empleado button:disabled {
-    background: #4b5563;
-    color: #9ca3af;
-    cursor: not-allowed;
-    transform: none;
-}
-
-
-/* ==================================================
-   GERENTES
-================================================== */
-
-.gerentes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
-    margin-top: 15px;
-}
-
-.gerente {
-    background: #111827;
-    border: 1px solid #66512e;
-    border-radius: 9px;
-    padding: 15px;
-    transition: 0.2s;
-}
-
-.gerente:hover {
-    border-color: #f5c76b;
-}
-
-.gerente h4 {
-    color: #f5c76b !important;
-    font-size: 14px;
-    margin-bottom: 12px;
-}
-
-.gerente p {
-    font-size: 12px !important;
-}
-
-.gerente button {
-    width: 100%;
-    padding: 10px;
-    margin-top: 12px;
-    border: none;
-    border-radius: 6px;
-    background: #b88936;
-    color: #111827;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.gerente button:hover {
-    background: #f5c76b;
-    transform: translateY(-2px);
-}
-
-.gerente button:disabled {
-    background: #4b5563;
-    color: #9ca3af;
-    cursor: not-allowed;
-    transform: none;
-}
-
-
-/* ==================================================
-   MEJORAS GENERALES
-================================================== */
-
-#lista-mejoras > div {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-#lista-mejoras button {
-    width: 100%;
-    padding: 12px;
-    margin-top: 18px;
-    background: #d6a84f;
-    color: #111827;
-    border: none;
-    border-radius: 7px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-#lista-mejoras button:hover {
-    background: #f5c76b;
-    transform: translateY(-2px);
-}
-
-#lista-mejoras button:disabled {
-    background: #4b5563;
-    color: #9ca3af;
-    cursor: not-allowed;
-    transform: none;
-}
-
-
-/* ==================================================
-   CAPACIDAD DE EMPLEADOS
-================================================== */
-
-#lista-personal > div > p {
-    line-height: 1.7;
-}
-
-#lista-personal > div > p:first-of-type {
-    color: #f5c76b;
-}
-
-#lista-personal > div > p:nth-of-type(2) {
-    background: #111827;
-    border: 1px solid #374151;
-    border-radius: 7px;
-    padding: 10px;
-    color: #f5c76b;
-    font-weight: bold;
-}
-
-
-/* ==================================================
-   PROGRESIÓN EMPRESARIAL
-================================================== */
-
-#contenido-progresion {
-    display: grid;
-    grid-template-columns: minmax(0, 850px);
-    justify-content: center;
-}
-
-.tarjeta-progresion {
-    background: #1f2937;
-    border: 1px solid #66512e;
-    border-radius: 14px;
-    padding: 30px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-}
-
-.tarjeta-progresion h2 {
-    color: #f5c76b;
-    font-size: 23px;
-    margin-bottom: 20px;
-}
-
-.tarjeta-progresion h3 {
-    color: #f5c76b;
-    margin: 18px 0 12px;
-}
-
-.tarjeta-progresion p {
-    color: #d1d5db;
-    font-size: 14px;
-    line-height: 1.7;
-    margin: 10px 0;
-}
-
-.tarjeta-progresion hr {
-    border: none;
-    border-top: 1px solid #374151;
-    margin: 22px 0;
-}
-
-#boton-reclamar-etapa {
-    width: 100%;
-    padding: 15px;
-    margin-top: 20px;
-    border: none;
-    border-radius: 8px;
-    background: #d6a84f;
-    color: #111827;
-    font-weight: bold;
-    font-size: 14px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-#boton-reclamar-etapa:hover {
-    background: #f5c76b;
-    transform: translateY(-2px);
-}
-
-#boton-reclamar-etapa:disabled {
-    background: #4b5563;
-    color: #9ca3af;
-    cursor: not-allowed;
-    transform: none;
-}
-
-
-/* ==================================================
-   RENACIMIENTO
-================================================== */
-
-#seccion-renacimiento {
-    animation: aparecer 0.3s ease;
-}
-
-#seccion-renacimiento h2 {
-    color: #f5c76b;
-    margin-bottom: 15px;
-}
-
-#seccion-renacimiento p {
-    color: #d1d5db;
-    margin: 12px 0;
-    line-height: 1.6;
-}
-
-#boton-renacimiento {
-    padding: 15px 25px;
-    margin-top: 20px;
-    background: #d6a84f;
-    color: #111827;
-    border: none;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 14px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-#boton-renacimiento:hover {
-    background: #f5c76b;
-    transform: translateY(-2px);
-}
-
-#boton-renacimiento:disabled {
-    background: #4b5563;
-    color: #9ca3af;
-    cursor: not-allowed;
-    transform: none;
-}
-
-
-/* ==================================================
-   BOTONES GENERALES
-================================================== */
-
-button {
-    transition: background 0.2s, transform 0.2s, opacity 0.2s;
-}
-
-button:disabled {
-    opacity: 0.65;
-    cursor: not-allowed !important;
-}
-
-
-/* ==================================================
-   TARJETAS DE ESTADÍSTICAS
-================================================== */
-
-#seccion-estadisticas {
-    animation: aparecer 0.3s ease;
-}
-
-#seccion-estadisticas h2 {
-    color: #f5c76b;
-    margin-bottom: 20px;
-}
-
-
-/* ==================================================
-   SECCIONES DEL JUEGO
-================================================== */
-
-#seccion-empresas,
-#seccion-personal,
-#seccion-mejoras,
-#seccion-progresion,
-#seccion-renacimiento,
-#seccion-estadisticas {
-    animation: aparecer 0.3s ease;
-}
-
-
-/* ==================================================
-   RESPONSIVE: TABLETS
-================================================== */
-
-@media (max-width: 1000px) {
-
-    #lista-personal,
-    #lista-mejoras {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .empleados,
-    .gerentes {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-}
-
-
-/* ==================================================
-   RESPONSIVE: CELULARES
-================================================== */
-
-@media (max-width: 650px) {
-
-    #lista-personal,
-    #lista-mejoras {
-        grid-template-columns: 1fr;
-    }
-
-    .empleados,
-    .gerentes {
-        grid-template-columns: 1fr;
-    }
-
-    .tarjeta-progresion {
-        padding: 20px;
-    }
-
-    .tarjeta-progresion h2 {
-        font-size: 19px;
-    }
-
-    #boton-reclamar-etapa,
-    #boton-renacimiento {
-        width: 100%;
-    }
-
-}
-
-
-/* ==================================================
-   MEJORAS VISUALES FINALES
-================================================== */
-
-#lista-personal > div,
-#lista-mejoras > div,
-.lista-negocios > div,
-.tarjeta-progresion {
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
-}
-
-#lista-personal button,
-#lista-mejoras button,
-#boton-reclamar-etapa,
-#boton-renacimiento {
-    font-family: Arial, sans-serif;
-    letter-spacing: 0.3px;
-}
-
-::selection {
-    background: #d6a84f;
-    color: #111827;
-}
-/* SELECTOR DE CANTIDAD DE COMPRA */
-
-.selector-compras {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 20px 0;
-    padding: 15px;
-    background: #151b27;
-    border: 1px solid #30394a;
-    border-radius: 10px;
-}
-
-.selector-compras span {
-    color: #cbd5e1;
-    font-weight: bold;
-    font-size: 13px;
-}
-
-.boton-cantidad {
-    padding: 10px 18px;
-    background: #202a3a;
-    color: #ffffff;
-    border: 1px solid #3b465a;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: 0.2s;
-}
-
-.boton-cantidad:hover {
-    background: #34445c;
-}
-
-.boton-cantidad.activo {
-    background: #d6a52d;
-    color: #111827;
-    border-color: #f0c34e;
-}
-
-.boton-cantidad:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-/* INFORMACIÓN DE COMPRA MÚLTIPLE */
-
-.informacion-compra {
-    margin: 15px 0;
-    padding: 12px;
-    background: #151b27;
-    border: 1px solid #30394a;
-    border-radius: 8px;
-}
-
-.informacion-compra p {
-    margin: 7px 0;
-    color: #cbd5e1;
-}
-
-.informacion-compra strong {
-    color: #f0c34e;
-}
-
-.comprar:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-/* ==================================================
-   MENÚ DE INICIO
-================================================== */
-
-.pantalla-inicio {
+#nieve {
     position: fixed;
-    inset: 0;
-    background: radial-gradient(circle at top, #1f2937 0%, #0b0f19 100%);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    z-index: 9999;
-}
-
-.pantalla-inicio[hidden],
-.modal-inicio[hidden] {
-    display: none !important;
-}
-
-.inicio-tarjeta {
-    background: #1f2937;
-    border: 1px solid #d6a84f;
-    border-radius: 16px;
-    padding: 40px 32px;
-    max-width: 480px;
+    top: 0;
+    left: 0;
     width: 100%;
-    text-align: center;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-    animation: aparecer 0.35s ease;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1000;
 }
 
-.inicio-etiqueta {
-    display: inline-block;
-    background: rgba(214, 168, 79, 0.15);
-    color: #f5c76b;
-    border: 1px solid rgba(214, 168, 79, 0.4);
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin-bottom: 14px;
-}
-
-.inicio-titulo {
-    color: #f5c76b;
-    font-size: 30px;
-    margin-bottom: 12px;
-}
-
-.inicio-subtitulo {
-    color: #9ca3af;
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 24px;
-}
-
-.inicio-guardado {
-    background: #111827;
-    border: 1px solid #374151;
-    border-radius: 10px;
-    padding: 12px;
-    margin-bottom: 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.inicio-guardado span {
-    font-size: 12px;
-    color: #4ade80;
-}
-
-.inicio-guardado strong {
-    font-size: 16px;
-    color: #f5c76b;
-}
-
-.inicio-botones {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.btn-inicio-principal {
-    padding: 15px;
-    background: #d6a84f;
-    color: #111827;
-    border: none;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-.btn-inicio-principal:hover {
-    background: #f5c76b;
-    transform: translateY(-2px);
-}
-
-.btn-inicio-secundario {
-    padding: 14px;
-    background: #111827;
-    color: #f5c76b;
-    border: 1px solid #d6a84f;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.btn-inicio-secundario:hover {
-    background: #263449;
-}
-
-.btn-inicio-terciario {
-    padding: 12px;
-    background: transparent;
-    color: #9ca3af;
-    border: 1px solid #374151;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.btn-inicio-terciario:hover {
+.copo {
+    position: absolute;
+    top: -20px;
     color: white;
-    border-color: #6b7280;
+    animation: caer linear infinite;
+    opacity: 0.8;
 }
 
-.boton-volver-inicio {
-    background: #111827;
-    color: #f5c76b;
-    border: 1px solid #374151;
-    border-radius: 8px;
-    padding: 10px 14px;
-    font-weight: bold;
-    cursor: pointer;
-    align-self: center;
+@keyframes caer {
+    0% {
+        transform: translateY(-20px) translateX(0);
+    }
+
+    100% {
+        transform: translateY(105vh) translateX(40px);
+    }
 }
 
-.boton-volver-inicio:hover {
-    border-color: #d6a84f;
-    background: #263449;
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    .calendario {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .puerta {
+        min-height: 95px;
+    }
+
+    .contenedor h1 {
+        font-size: 27px;
+    }
+
+    .numero {
+        font-size: 25px;
+    }
+
+}
+/* CARTA ESPECIAL DE NAVIDAD */
+
+.contenido-ventana {
+    box-shadow: 0 0 35px rgba(245, 213, 139, 0.4);
 }
 
-/* Modal de instrucciones */
-.modal-inicio {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.75);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    z-index: 10000;
+#titulo-sorpresa {
+    font-size: 25px;
+    line-height: 1.4;
 }
 
-.modal-inicio-contenido {
-    background: #1f2937;
-    border: 1px solid #d6a84f;
-    border-radius: 14px;
-    padding: 28px;
-    max-width: 460px;
-    width: 100%;
-    text-align: left;
+#mensaje-sorpresa {
+    color: #5c1830;
+    font-size: 18px;
+    line-height: 1.8;
+}
+```css
+/* CARTA ELEGANTE PARA OLIMPIA */
+
+.contenido-ventana {
+    background: linear-gradient(145deg, #fffaf0, #f5e6ce);
+    color: #5c1830;
+    border: 3px solid #d4af37;
+    border-radius: 18px;
+    padding: 40px 30px;
+    box-shadow: 0 0 35px rgba(245, 213, 139, 0.5);
+    max-width: 500px;
 }
 
-.modal-inicio-contenido h2 {
-    color: #f5c76b;
-    margin-bottom: 16px;
-    font-size: 20px;
-}
+/* TÍTULO */
 
-.modal-inicio-contenido ul {
-    list-style: none;
-    margin-bottom: 22px;
-}
-
-.modal-inicio-contenido li {
-    color: #d1d5db;
-    font-size: 13px;
-    line-height: 1.6;
-    margin-bottom: 10px;
-}
-
-.modal-inicio-contenido button {
-    width: 100%;
-}
-/* ==================================================
-   PESTAÑAS DE PERSONAL POR EMPRESA
-================================================== */
-
-.pestanas-empresas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    background: #151b27;
-    padding: 14px;
-    border-radius: 12px;
-    border: 1px solid #374151;
-}
-
-.pestana-empresa {
-    width: auto !important;
-    margin-top: 0 !important;
-    padding: 10px 15px !important;
-    background: #1f2937 !important;
-    color: #e5e7eb !important;
-    border: 1px solid #374151 !important;
-    border-radius: 8px !important;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.pestana-empresa:hover {
-    border-color: #d6a84f !important;
-    background: #263449 !important;
-    transform: translateY(-1px);
-}
-
-.pestana-empresa.activa {
-    background: #d6a84f !important;
-    color: #111827 !important;
-    border-color: #f5c76b !important;
-}
-
-.pestana-empresa.bloqueada {
-    opacity: 0.55;
-    font-weight: normal;
-}
-
-.badge-unidades {
-    opacity: 0.85;
-    font-size: 12px;
-}
-
-.panel-empresa-personal {
-    background: #1f2937;
-    border: 1px solid #374151;
-    border-radius: 14px;
-    padding: 26px;
-}
-
-.panel-empresa-personal:hover {
-    transform: none !important;
-}
-
-.encabezado-empresa-personal {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.encabezado-empresa-personal h3 {
-    font-size: 22px !important;
-    margin-bottom: 5px !important;
-}
-
-.resumen-capacidad-personal {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    background: #111827;
-    padding: 10px 16px;
-    border-radius: 9px;
-    border: 1px solid #374151;
-    font-size: 13px;
-    color: #d1d5db;
-}
-
-.resumen-capacidad-personal strong {
-    color: #f5c76b;
-}
-
-.estado-gerente-activo {
-    background: #123b2b;
-    border: 1px solid #166534;
-    color: #4ade80 !important;
-    padding: 12px 15px;
-    border-radius: 8px;
-    margin-bottom: 12px;
-}
-
-.empresa-bloqueada-aviso {
-    text-align: center;
-    padding: 35px 20px;
-}
-
-.empresa-bloqueada-aviso h3 {
-    font-size: 22px !important;
-    margin-bottom: 10px !important;
-}
-/* ==================================================
-   LOGROS Y PROGRESIÓN
-================================================== */
-
-#contenido-progresion {
-    display: flex !important;
-    flex-direction: column;
-    gap: 22px;
-}
-
-.resumen-logros {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-}
-
-.resumen-logros > div {
-    background: #1f2937;
-    border: 1px solid #374151;
-    border-radius: 12px;
-    padding: 18px 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.resumen-logros span {
-    font-size: 12px;
-    color: #9ca3af;
-}
-
-.resumen-logros strong {
-    font-size: 24px;
-    color: #f5c76b;
-}
-
-.grid-logros {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 18px;
-}
-
-.tarjeta-logro {
-    background: #1f2937;
-    border: 1px solid #374151;
-    border-radius: 12px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
-    transition: 0.2s;
-}
-
-.tarjeta-logro.listo {
-    border-color: #4ade80;
-    box-shadow: 0 0 18px rgba(74, 222, 128, 0.15);
-}
-
-.tarjeta-logro.reclamado {
-    opacity: 0.72;
-    border-color: #66512e;
-}
-
-.logro-encabezado {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-}
-
-.logro-encabezado h3 {
-    color: #f5c76b;
-    font-size: 17px;
-}
-
-.logro-estado {
-    font-size: 12px;
-    font-weight: bold;
-    padding: 4px 10px;
-    border-radius: 20px;
-    background: #111827;
-    color: #d1d5db;
-    white-space: nowrap;
-}
-
-.tarjeta-logro.listo .logro-estado {
-    background: #123b2b;
-    color: #4ade80;
-}
-
-.logro-desc {
-    color: #d1d5db;
-    font-size: 13px;
+#titulo-sorpresa {
+    color: #7b1835;
+    font-family: Georgia, serif;
+    font-size: 27px;
     line-height: 1.5;
+    margin-bottom: 25px;
 }
 
-.logro-progreso {
-    color: #9ca3af;
-    font-size: 12px;
+/* MENSAJE */
+
+#mensaje-sorpresa {
+    color: #5c1830;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.9;
+    text-align: center;
+    margin-top: 20px;
 }
 
-.logro-recompensa {
-    background: #111827;
-    border: 1px solid #374151;
-    border-radius: 8px;
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+/* CORAZÓN */
+
+.corazon {
+    color: #a51c43;
+    font-size: 32px;
+    margin-top: 20px;
+    animation: latido 1.5s infinite;
 }
 
-.logro-recompensa span {
-    font-size: 11px;
-    color: #9ca3af;
+/* ANIMACIÓN DEL CORAZÓN */
+
+@keyframes latido {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
 }
 
-.logro-recompensa strong {
-    font-size: 13px;
-    color: #f5c76b;
+/* DETALLES DORADOS */
+
+.contenido-ventana::before {
+    content: "✦  ❦  ✦";
+    display: block;
+    color: #c29b38;
+    font-size: 25px;
+    margin-bottom: 15px;
 }
 
-.btn-reclamar-logro {
-    width: 100%;
-    padding: 11px;
-    border: none;
-    border-radius: 7px;
-    background: #4ade80;
-    color: #111827;
-    font-weight: bold;
-    font-size: 13px;
-    cursor: pointer;
+.contenido-ventana::after {
+    content: "Con cariño ❤️";
+    display: block;
+    color: #a77b32;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+    margin-top: 20px;
+}
+/* ANIMACIÓN DE APERTURA DE LA CARTA */
+
+.ventana.carta-especial .contenido-ventana {
+    transform-origin: top center;
+    animation: desplegarCarta 1s ease-out forwards;
+    perspective: 1000px;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
 }
 
-.btn-reclamar-logro:hover:not(:disabled) {
-    background: #86efac;
-    transform: translateY(-2px);
+@keyframes desplegarCarta {
+    0% {
+        opacity: 0;
+        transform: perspective(1000px) rotateX(-65deg) scale(0.85);
+    }
+
+    60% {
+        opacity: 1;
+        transform: perspective(1000px) rotateX(8deg) scale(1.02);
+    }
+
+    100% {
+        opacity: 1;
+        transform: perspective(1000px) rotateX(0deg) scale(1);
+    }
+}
+/* PUERTAS BLOQUEADAS */
+
+.puerta.bloqueada {
+    background: linear-gradient(145deg, #6b6b6b, #393939);
+    border: 2px solid #888;
+    opacity: 0.8;
+    cursor: not-allowed;
 }
 
-.btn-reclamar-logro:disabled {
-    background: #374151;
-    color: #9ca3af;
+.puerta.bloqueada .regalo {
+    filter: grayscale(1);
+    font-size: 25px;
+}
+
+/* PUERTAS DESBLOQUEADAS */
+
+.puerta.desbloqueada {
+    border: 2px solid #d4af37;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+    animation: brilloDorado 2s infinite alternate;
+}
+
+.puerta.desbloqueada .regalo {
+    font-size: 27px;
+}
+
+@keyframes brilloDorado {
+    from {
+        box-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+    }
+
+    to {
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.9);
+    }
 }
